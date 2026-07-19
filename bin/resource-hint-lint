@@ -1,0 +1,6 @@
+#!/usr/bin/env node
+// Executable entry point for resource-hint-lint.
+import { run } from '../src/cli.js';
+
+const code = run(process.argv.slice(2));
+process.exit(code);

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Resource hints riddled with problems</title>
+
+  <!-- preload-missing-as: no as attribute. -->
+  <link rel="preload" href="/css/late.css">
+
+  <!-- preload-invalid-as: "styles" is not a valid as value. -->
+  <link rel="preload" href="/css/app.css" as="styles">
+
+  <!-- preload-font-missing-crossorigin + preload-missing-type. -->
+  <link rel="preload" href="/fonts/inter.woff2" as="font">
+
+  <!-- preload-missing-type: image preload without a type. -->
+  <link rel="preload" href="/img/hero.jpg" as="image">
+
+  <!-- unused-preload: nothing references this URL. -->
+  <link rel="preload" href="/js/never-used.js" as="script">
+
+  <!-- prefetch-same-as-preload: same URL preloaded above and prefetched here. -->
+  <link rel="prefetch" href="/img/hero.jpg">
+
+  <!-- duplicate-hint: identical to the app.css preload above. -->
+  <link rel="preload" href="/css/app.css" as="styles">
+
+  <!-- preconnect-missing-crossorigin-font: font origin without crossorigin. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+
+  <!-- preconnect-unused: origin never used by any subresource. -->
+  <link rel="preconnect" href="https://unused.example.net">
+
+  <!-- preconnect-too-many: these push the count over the default limit of 6. -->
+  <link rel="preconnect" href="https://a.example.com">
+  <link rel="preconnect" href="https://b.example.com">
+  <link rel="dns-prefetch" href="https://c.example.com">
+  <link rel="dns-prefetch" href="https://d.example.com">
+  <link rel="dns-prefetch" href="https://e.example.com">
+
+  <!-- fetchpriority-invalid: "urgent" is not allowed. -->
+  <link rel="preload" href="/img/app.css" as="style" fetchpriority="urgent">
+</head>
+<body>
+  <!-- preload-not-in-head: a hint discovered late in the body. -->
+  <link rel="preload" href="/js/deferred.js" as="script">
+
+  <!-- multiple-fetchpriority-high-images: three high-priority images. -->
+  <img src="/img/one.jpg" fetchpriority="high" alt="one">
+  <img src="/img/two.jpg" fetchpriority="high" alt="two">
+  <img src="/img/three.jpg" fetchpriority="high" alt="three">
+
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/deferred.js"></script>
+</body>
+</html>

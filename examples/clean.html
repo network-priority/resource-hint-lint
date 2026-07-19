@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Clean resource hints</title>
+
+  <!-- Connection hints for third-party origins we actually use. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.example.com">
+
+  <!-- A well-formed font preload: has as, crossorigin and type. -->
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- The LCP hero image, preloaded with a type and correctly consumed below. -->
+  <link rel="preload" href="/img/hero.avif" as="image" type="image/avif">
+
+  <!-- Critical stylesheet, both preloaded and used. -->
+  <link rel="preload" href="/css/app.css" as="style">
+  <link rel="stylesheet" href="/css/app.css">
+
+  <!-- Module the app boots from. -->
+  <link rel="modulepreload" href="/js/app.js">
+</head>
+<body>
+  <img src="/img/hero.avif" alt="Hero" fetchpriority="high" width="1200" height="600">
+  <script type="module" src="/js/app.js"></script>
+  <script src="https://cdn.example.com/analytics.js" defer></script>
+</body>
+</html>

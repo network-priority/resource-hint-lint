@@ -1,0 +1,52 @@
+{
+  "name": "resource-hint-lint",
+  "version": "1.0.0",
+  "description": "A dependency-free linter that audits browser resource hints (preload, prefetch, preconnect, dns-prefetch, modulepreload) and fetchpriority usage in built/static HTML, with a scored report and CI-friendly exit codes.",
+  "type": "module",
+  "bin": {
+    "resource-hint-lint": "bin/resource-hint-lint"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint:examples": "node bin/resource-hint-lint \"examples/**/*.html\""
+  },
+  "keywords": [
+    "resource-hints",
+    "preload",
+    "prefetch",
+    "preconnect",
+    "dns-prefetch",
+    "modulepreload",
+    "fetchpriority",
+    "priority-hints",
+    "web-performance",
+    "core-web-vitals",
+    "lcp",
+    "linter",
+    "html",
+    "cli",
+    "ci"
+  ],
+  "author": "Network Priority",
+  "license": "MIT",
+  "homepage": "https://www.network-priority.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/network-priority/resource-hint-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/network-priority/resource-hint-lint/issues"
+  }
+}

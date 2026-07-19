@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- A comment with a fake <link rel="preload"> that must be ignored. -->
+<html>
+<head>
+  <link rel='preload' href='/a.css' as=style>
+  <link rel="preconnect" href="https://cdn.example.com" crossorigin>
+  <script>
+    // This <img src="ignored.png"> lives inside a script and must be skipped.
+    var x = "<link rel='preload' href='/ignored.js'>";
+  </script>
+  <style>
+    /* .foo { background: url("<img src=nope.png>"); } */
+  </style>
+</head>
+<body>
+  <img src="/hero.png" srcset="/hero-2x.png 2x, /hero-3x.png 3x" fetchpriority=high>
+  <a href="/next">Next</a>
+  <video src="/clip.mp4" poster="/poster.jpg"></video>
+  <source src="/clip.webm">
+</body>
+</html>
